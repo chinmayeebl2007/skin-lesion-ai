@@ -53,8 +53,10 @@ export function EnergyDashboard() {
   const candidates = records.filter((job) => job.result && job.request.model === model && job.request.sample_count === images);
   const cpu = candidates.find((job) => job.request.device === "cpu" && candidates.some((other) => comparable(job, other, "device")));
   const cuda = cpu && candidates.find((job) => comparable(cpu, job, "device"));
-  const gpuFits = cuda && Number.isFinite(gpu?.free_mib) && Number.isFinite(cuda.result.peak_gpu_reserved_mib) && gpu.free_mib >= cuda.result.peak_gpu_reserved_mib;
-  const recommend = cpu && cuda && telemetry.data && (!available || Number.isFinite(gpu?.free_mib)) &&
+  const memoryKnown = cuda && Number.isFinite(gpu?.free_mib) && Number.isFinite(cuda.result.peak_gpu_reserved_mib)
+    && gpu.name === cuda.result.hardware?.gpu?.name;
+  const gpuFits = memoryKnown && gpu.free_mib >= cuda.result.peak_gpu_reserved_mib;
+  const recommend = cpu && cuda && telemetry.data && (!available || memoryKnown) &&
     (available && gpuFits && cuda.result.total_time_seconds < cpu.result.total_time_seconds ? "GPU" : "CPU");
   const energyRuns = records.filter((job) => job.result?.energy);
 
