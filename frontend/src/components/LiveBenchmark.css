@@ -1,0 +1,654 @@
+/* =========================================
+   LIVE CPU vs GPU BENCHMARK
+   ========================================= */
+
+.lb-section {
+  width: 100%;
+  padding: 64px 24px;
+  background: var(--surface);
+  color: var(--ink);
+  border-top: 1px solid #e2e8f0;
+}
+
+.lb-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.lb-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.lb-eyebrow {
+  margin: 0 0 10px;
+  color: var(--teal-ink);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.lb-heading h2 {
+  margin: 0;
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.lb-heading p {
+  max-width: 680px;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.lb-live-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 8px 12px;
+  color: var(--teal-ink);
+  background: var(--surface-soft);
+  border: 1px solid #bbf7d0;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.lb-live-status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--teal);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.12);
+}
+
+/* Configuration panel */
+
+.lb-control-panel {
+  padding: 24px;
+  margin-bottom: 28px;
+  background: var(--surface);
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.035);
+}
+
+.lb-control-title {
+  margin: 0 0 20px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.lb-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 18px;
+}
+
+.lb-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.lb-controls select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 13px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  outline: none;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.lb-controls select:focus {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+}
+
+.lb-run-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 22px;
+  color: #ffffff;
+  background: var(--teal);
+  border: 1px solid #16a34a;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
+}
+
+.lb-run-button:hover:not(:disabled) {
+  background: var(--teal);
+  box-shadow: 0 5px 14px rgba(22, 163, 74, 0.2);
+  transform: translateY(-1px);
+}
+
+.lb-run-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.lb-hint {
+  margin: 16px 0 0;
+  color: #94a3b8;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* Loading and error states */
+
+.lb-loading {
+  padding: 30px 20px;
+  margin-bottom: 24px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.lb-loading p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.lb-spin {
+  animation: lb-spin 1s linear infinite;
+}
+
+@keyframes lb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.lb-loading-track {
+  width: min(320px, 80%);
+  height: 5px;
+  margin: 18px auto 0;
+  overflow: hidden;
+  background: var(--surface-soft);
+  border-radius: 20px;
+}
+
+.lb-loading-track::after {
+  content: "";
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: var(--teal);
+  border-radius: inherit;
+  animation: lb-progress 1.4s ease-in-out infinite;
+}
+
+@keyframes lb-progress {
+  0% {
+    transform: translateX(-110%);
+  }
+
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.lb-error {
+  padding: 15px 18px;
+  margin-bottom: 24px;
+  color: #b91c1c;
+  background: var(--surface-soft);
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Results */
+
+.lb-results {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.lb-result-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.lb-result-heading h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.lb-success {
+  padding: 7px 11px;
+  color: var(--teal-ink);
+  background: var(--surface-soft);
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+/* Speedup card */
+
+.lb-speedup-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 25px 28px;
+  overflow: hidden;
+  color: #ffffff;
+  background: linear-gradient(120deg, #14532d, #15803d 65%, #16a34a);
+  border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(21, 128, 61, 0.15);
+}
+
+.lb-speedup-card::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  top: -90px;
+  right: 15%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 25px rgba(255, 255, 255, 0.035),
+    0 0 0 50px rgba(255, 255, 255, 0.025);
+  pointer-events: none;
+}
+
+.lb-speedup-card > div {
+  position: relative;
+  z-index: 1;
+}
+
+.lb-speedup-card span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--teal-ink);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.lb-speedup-card strong {
+  display: block;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 900;
+  letter-spacing: -1.5px;
+}
+
+.lb-speedup-card p {
+  margin: 7px 0 0;
+  color: var(--teal-ink);
+  font-size: 12px;
+}
+
+/* CPU and GPU cards */
+
+.lb-device-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.lb-device-card {
+  min-width: 0;
+  padding: 23px;
+  background: var(--surface);
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.025);
+}
+
+.lb-cpu-card {
+  border-top: 3px solid #64748b;
+}
+
+.lb-gpu-card {
+  border-top: 3px solid #16a34a;
+}
+
+.lb-device-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.lb-device-heading h4 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.lb-device-heading p {
+  margin: 5px 0 0;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.lb-device-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  place-items: center;
+  color: var(--muted);
+  background: var(--surface-soft);
+  border-radius: 11px;
+}
+
+.lb-gpu-card .lb-device-icon {
+  color: var(--teal-ink);
+  background: var(--surface-soft);
+}
+
+/* Individual metrics */
+
+.lb-metric {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid #f1f5f9;
+}
+
+.lb-metric-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.lb-metric-heading svg {
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+.lb-metric strong {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Comparison panel */
+
+.lb-panel {
+  min-width: 0;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+}
+
+.lb-panel-heading {
+  margin-bottom: 23px;
+}
+
+.lb-panel-heading h4 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.lb-panel-heading p {
+  margin: 7px 0 0;
+  color: #94a3b8;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.lb-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.lb-chart-row {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.lb-chart-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.lb-chart-label strong {
+  color: var(--ink);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lb-track {
+  width: 100%;
+  height: 13px;
+  overflow: hidden;
+  background: var(--surface-soft);
+  border-radius: 20px;
+}
+
+.lb-bar {
+  height: 100%;
+  min-width: 3px;
+  border-radius: inherit;
+  transition: width 0.6s ease;
+}
+
+.lb-cpu-bar {
+  background: #64748b;
+}
+
+.lb-gpu-bar {
+  background: linear-gradient(90deg, #16a34a, #4ade80);
+}
+
+.lb-chart-note {
+  margin: 18px 0 0;
+  color: #94a3b8;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* Measurement details */
+
+.lb-details {
+  padding: 23px;
+  background: var(--surface);
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+}
+
+.lb-details h4 {
+  margin: 0 0 18px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.lb-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.lb-detail-grid > div {
+  padding: 15px;
+  background: var(--surface);
+  border: 1px solid #f1f5f9;
+  border-radius: 10px;
+}
+
+.lb-detail-grid span {
+  display: block;
+  margin-bottom: 8px;
+  color: #94a3b8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.lb-detail-grid strong {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* Disclaimer and empty state */
+
+.lb-disclaimer {
+  padding: 15px 17px;
+  color: var(--muted);
+  background: var(--surface-soft);
+  border-left: 3px solid #16a34a;
+  border-radius: 8px;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.lb-empty {
+  padding: 35px 20px;
+  text-align: center;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px dashed #cbd5e1;
+  border-radius: 14px;
+}
+
+.lb-empty svg {
+  margin-bottom: 10px;
+  color: var(--teal-ink);
+}
+
+.lb-empty p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Responsive layout */
+
+@media (max-width: 760px) {
+  .lb-section {
+    padding: 45px 17px;
+  }
+
+  .lb-heading {
+    flex-direction: column;
+  }
+
+  .lb-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lb-run-button {
+    grid-column: 1 / -1;
+  }
+
+  .lb-device-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lb-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .lb-section {
+    padding: 36px 13px;
+  }
+
+  .lb-control-panel,
+  .lb-panel,
+  .lb-details,
+  .lb-device-card {
+    padding: 17px;
+  }
+
+  .lb-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .lb-run-button {
+    grid-column: auto;
+    width: 100%;
+  }
+
+  .lb-speedup-card {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 22px;
+  }
+
+  .lb-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lb-result-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .lb-metric strong {
+    font-size: 13px;
+  }
+}.lb-stage-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; border: 0; padding: 16px 0; }
+.lb-stage-controls label { display: grid; gap: 6px; }
+.lb-stage-controls :is(input, select), .lb-stage-button { min-width: 0; border: 1px solid #3a475c; border-radius: 8px; background: #172235; color: #f4f7fb; padding: 8px 10px; }
+.lb-stage-button { align-self: end; cursor: pointer; }
+.lb-stage-button:disabled { opacity: .55; cursor: default; }
+.lb-stage-metrics { display: grid; grid-template-columns: minmax(110px, 1fr) 2fr; gap: 6px 12px; overflow-wrap: anywhere; }
+.lb-stage-metrics dd { margin: 0; }
+
+.dash-content .lb-section { padding: 0 0 18px; background: transparent; color: var(--ink); }
+.dash-content .lb-container { width: 100%; max-width: none; }
+.lb-stage-controls { min-width: 0; margin: 0; }
+.lb-stage-controls :is(input, select) { border-color: var(--line); background: var(--surface); color: var(--ink); }
+.lb-stage-button { border-color: var(--teal); background: var(--teal); color: white; }
+.lb-stage-controls label { color: var(--muted); font-size: .88rem; }
+.lb-stage-metrics dt { color: var(--muted); }

@@ -1,0 +1,65 @@
+{
+  "dataset": "HAM10000",
+  "split": "validation",
+  "test_set_used": false,
+  "model": "baseline_cnn",
+  "checkpoint_epoch": 15,
+  "accuracy": 0.7428198433420365,
+  "macro_precision": 0.4844989429887808,
+  "macro_recall": 0.37584527114631133,
+  "macro_f1": 0.40712083078937494,
+  "weighted_precision": 0.7112661123547999,
+  "weighted_recall": 0.7428198433420365,
+  "weighted_f1": 0.7202557495116508,
+  "per_class": {
+    "akiec": {
+      "precision": 0.2857142857142857,
+      "recall_sensitivity": 0.22641509433962265,
+      "f1_score": 0.25263157894736843,
+      "specificity": 0.9797160243407708,
+      "support": 53
+    },
+    "bcc": {
+      "precision": 0.33695652173913043,
+      "recall_sensitivity": 0.3780487804878049,
+      "f1_score": 0.3563218390804598,
+      "specificity": 0.9579310344827586,
+      "support": 82
+    },
+    "bkl": {
+      "precision": 0.46153846153846156,
+      "recall_sensitivity": 0.3375,
+      "f1_score": 0.3898916967509025,
+      "specificity": 0.9540816326530612,
+      "support": 160
+    },
+    "df": {
+      "precision": 0.0,
+      "recall_sensitivity": 0.0,
+      "f1_score": 0.0,
+      "specificity": 1.0,
+      "support": 24
+    },
+    "mel": {
+      "precision": 0.5967741935483871,
+      "recall_sensitivity": 0.4277456647398844,
+      "f1_score": 0.4983164983164983,
+      "specificity": 0.9632082413539367,
+      "support": 173
+    },
+    "nv": {
+      "precision": 0.835509138381201,
+      "recall_sensitivity": 0.9430255402750491,
+      "f1_score": 0.8860175357637287,
+      "specificity": 0.632295719844358,
+      "support": 1018
+    },
+    "vasc": {
+      "precision": 0.875,
+      "recall_sensitivity": 0.3181818181818182,
+      "f1_score": 0.4666666666666667,
+      "specificity": 0.9993377483443708,
+      "support": 22
+    }
+  }
+}

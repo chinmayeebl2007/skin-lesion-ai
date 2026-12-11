@@ -1,0 +1,4 @@
+split,images,lesions,image_percentage,lesion_percentage
+train,6981,5229,69.71,70.0
+validation,1532,1120,15.3,14.99
+test,1502,1121,15.0,15.01

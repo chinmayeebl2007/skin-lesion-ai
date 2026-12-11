@@ -1,0 +1,9 @@
+device,device_name,batch_size,images_per_repeat,repeats,total_time_seconds,avg_latency_ms_per_image,avg_batch_latency_ms,throughput_images_per_second,baseline_cpu_ram_mb,peak_cpu_ram_mb,additional_peak_cpu_ram_mb,gpu_speedup_vs_cpu
+cpu,CPU,1,64,3,4.646,24.198,24.198,41.3257,832.72,833.21,0.49,
+cpu,CPU,8,64,3,3.3317,17.3525,138.8201,57.6286,837.7,838.09,0.38,
+cpu,CPU,16,64,3,3.4371,17.9013,286.421,55.8618,816.4,841.64,25.23,
+cpu,CPU,32,64,3,3.3763,17.585,562.7203,56.8666,833.55,1044.38,210.83,
+cuda,NVIDIA GeForce RTX 3050 Laptop GPU,1,64,3,0.9879,5.1455,5.1455,194.3429,1368.74,1369.16,0.41,4.703
+cuda,NVIDIA GeForce RTX 3050 Laptop GPU,8,64,3,0.3181,1.6568,13.2547,603.561,1390.59,1390.96,0.37,10.474
+cuda,NVIDIA GeForce RTX 3050 Laptop GPU,16,64,3,0.2837,1.4774,23.6386,676.8578,1395.75,1396.01,0.25,12.115
+cuda,NVIDIA GeForce RTX 3050 Laptop GPU,32,64,3,0.2689,1.4006,44.8184,713.9927,1405.3,1405.68,0.37,12.556

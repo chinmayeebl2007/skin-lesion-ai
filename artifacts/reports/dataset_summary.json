@@ -1,0 +1,15 @@
+{
+  "metadata_rows": 10015,
+  "metadata_columns": 7,
+  "image_files_found": 10015,
+  "unique_metadata_image_ids": 10015,
+  "unique_actual_image_ids": 10015,
+  "missing_image_files": 0,
+  "extra_image_files": 0,
+  "number_of_classes": 7,
+  "duplicate_metadata_rows": 0,
+  "unique_lesion_ids": 7470,
+  "repeated_lesion_ids": 1956,
+  "valid_images_inspected": 10015,
+  "corrupted_images": 0
+}

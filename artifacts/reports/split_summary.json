@@ -1,0 +1,16 @@
+{
+  "total_images": 10015,
+  "total_lesions": 7470,
+  "train_images": 6981,
+  "validation_images": 1532,
+  "test_images": 1502,
+  "train_lesions": 5229,
+  "validation_lesions": 1120,
+  "test_lesions": 1121,
+  "train_image_percentage": 69.70544183724414,
+  "validation_image_percentage": 15.297054418372442,
+  "test_image_percentage": 14.997503744383426,
+  "lesion_overlap_train_validation": 0,
+  "lesion_overlap_train_test": 0,
+  "lesion_overlap_validation_test": 0
+}
