@@ -1,4 +1,4 @@
-﻿# Skin Lesion AI
+# Skin Lesion AI
 
 Skin Lesion AI is a research and education platform for seven-class dermoscopic image classification, Grad-CAM visualization, and CPU/CUDA inference experiments. It combines a React/Vite dashboard, a FastAPI backend, PyTorch/TorchVision models, and SQLite benchmark history. The English and Kannada interface retains the original project identity.
 
@@ -20,6 +20,8 @@ Skin Lesion AI is a research and education platform for seven-class dermoscopic 
 The React application calls FastAPI over HTTP. FastAPI validates uploads and serves classification and reports. Live benchmarks run in a separate cancellable process, and SQLite retains job state and measured results. The tested screenshots use synthetic input for classification.
 
 [Overview](docs/stage1.5-browser-verification/01-overview.png) · [Classification](docs/stage1.5-browser-verification/02-classification.png) · [CPU/GPU Benchmark](docs/stage1.5-browser-verification/03-cpu-gpu-benchmark.png) · [System Information](docs/stage1.5-browser-verification/04-system-information.png)
+
+[Stage 2 HPC dashboard](docs/final-browser-verification/01-hpc-scalability.png) ? [Stage 5 history](docs/final-browser-verification/02-benchmark-history.png) ? [Example research PDF](docs/final-browser-verification/Skin-Lesion-AI-research-report.pdf)
 
 ## Run locally
 
